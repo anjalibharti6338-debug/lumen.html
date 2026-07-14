@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lumen — Skin, Lit From Within</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600&family=Sora:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ivory:#FAF5EC;
+    --plum:#2A1A26;
+    --gold:#D9A441;
+    --gold-pale:#F1DFB2;
+    --mauve:#9C5A66;
+    --line: rgba(42,26,38,0.12);
+    --radius: 2px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--ivory);
+    color:var(--plum);
+    font-family:'Sora', sans-serif;
+    font-weight:400;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.display{
+    font-family:'Fraunces', serif;
+    font-weight:500;
+    letter-spacing:-0.01em;
+  }
+  a{color:inherit; text-decoration:none;}
+  img,svg{max-width:100%; display:block;}
+  button{font-family:inherit; cursor:pointer;}
+  .mono{font-family:'IBM Plex Mono', monospace; letter-spacing:0.03em;}
+  .wrap{max-width:1180px; margin:0 auto; padding:0 32px;}
+
+  .art-frame{
+    background:linear-gradient(150deg, var(--gold-pale), var(--ivory) 60%, #f3e2df 140%);
+    display:flex; align-items:center; justify-content:center;
+    border-radius:var(--radius);
+    overflow:hidden;
+  }
+  .art-frame svg{ width:70%; height:70%; }
+
+  :focus-visible{outline:2px solid var(--mauve); outline-offset:3px;}
+
+  /* ---------- nav ---------- */
+  header{
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    background:rgba(250,245,236,0.86);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:20px 32px; max-width:1180px; margin:0 auto;
+  }
+  .logo{font-family:'Fraunces', serif; font-size:22px; font-weight:600; letter-spacing:0.02em;}
+  .logo em{font-style:italic; color:var(--gold);}
+  .nav-links{display:flex; gap:36px; font-size:14px;}
+  .nav-links a{position:relative; padding-bottom:4px;}
+  .nav-links a::after{
+    content:''; position:absolute; bottom:0; left:0; width:0; height:1px;
+    background:var(--mauve); transition:width 0.3s ease;
+  }
+  .nav-links a:hover::after{width:100%;}
+  .nav-actions{display:flex; align-items:center; gap:20px;}
+  .cart-btn{
+    position:relative; background:none; border:none; font-size:14px;
+    display:flex; align-items:center; gap:8px; color:var(--plum);
+  }
+  .cart-count{
+    background:var(--plum); color:var(--ivory); border-radius:50%;
+    width:18px; height:18px; font-size:11px; display:flex; align-items:center; justify-content:center;
+  }
+
+  /* ---------- hero ---------- */
+  .hero{
+    min-height:100vh; display:flex; align-items:center;
+    padding:140px 0 80px; position:relative; overflow:hidden;
+  }
+  .hero::before{
+    content:''; position:absolute; width:520px; height:520px; border-radius:50%;
+    background:radial-gradient(circle, rgba(217,164,65,0.35), transparent 70%);
+    top:-120px; right:-100px; filter:blur(20px);
+    animation:glow 8s ease-in-out infinite alternate;
+  }
+  @keyframes glow{ from{ transform:scale(1); opacity:0.8;} to{ transform:scale(1.15); opacity:1;} }
+  @media (prefers-reduced-motion:reduce){ .hero::before{animation:none;} }
+  .hero-grid{
+    display:grid; grid-template-columns:1.1fr 0.9fr; gap:64px; align-items:center;
+    width:100%;
+  }
+  .eyebrow{
+    font-size:12px; text-transform:uppercase; letter-spacing:0.18em;
+    color:var(--mauve); margin-bottom:20px; display:block;
+  }
+  .hero h1{
+    font-size:clamp(42px, 6vw, 72px); line-height:1.02; margin-bottom:24px;
+  }
+  .hero h1 .glow-word{color:var(--gold); font-style:italic;}
+  .hero p{
+    max-width:440px; font-size:17px; color:rgba(42,26,38,0.75); margin-bottom:36px;
+  }
+  .btn-primary{
+    background:var(--plum); color:var(--ivory); border:none; padding:16px 32px;
+    font-size:14px; letter-spacing:0.04em; border-radius:var(--radius);
+    transition:transform 0.25s ease, background 0.25s ease;
+  }
+  .btn-primary:hover{ background:var(--mauve); transform:translateY(-2px); }
+  .btn-secondary{
+    background:transparent; border:1px solid var(--plum); color:var(--plum);
+    padding:15px 30px; font-size:14px; border-radius:var(--radius); margin-left:14px;
+  }
+  .hero-visual{
+    aspect-ratio:4/5; border-radius:var(--radius); overflow:hidden; position:relative;
+  }
+  .hero-visual .art-frame{ width:100%; height:100%; }
+  .hero-visual svg{ width:60%; height:60%; }
+  .hero-visual img{ width:100%; height:100%; object-fit:cover; }
+
+  /* ---------- marquee strip ---------- */
+  .strip{
+    border-top:1px solid var(--line); border-bottom:1px solid var(--line);
+    padding:14px 0; overflow:hidden; white-space:nowrap;
+  }
+  .strip-track{display:inline-flex; gap:60px; animation:scroll 22s linear infinite;}
+  @media (prefers-reduced-motion:reduce){ .strip-track{animation:none;} }
+  @keyframes scroll{ from{transform:translateX(0);} to{transform:translateX(-50%);} }
+  .strip span{font-size:13px; letter-spacing:0.08em; text-transform:uppercase; color:var(--mauve);}
+
+  /* ---------- section heading ---------- */
+  .section{padding:100px 0;}
+  .section-head{
+    display:flex; justify-content:space-between; align-items:flex-end;
+    margin-bottom:56px; gap:24px; flex-wrap:wrap;
+  }
+  .section-head h2{font-size:clamp(30px,4vw,44px);}
+  .section-head p{max-width:360px; color:rgba(42,26,38,0.65); font-size:15px;}
+
+  /* ---------- products ---------- */
+  .product-grid{
+    display:grid; grid-template-columns:repeat(4, 1fr); gap:28px;
+  }
+  .product-card{
+    background:#fff; border:1px solid var(--line); border-radius:var(--radius);
+    overflow:hidden; transition:transform 0.3s ease, box-shadow 0.3s ease;
+    display:flex; flex-direction:column;
+  }
+  .product-card:hover{ transform:translateY(-6px); box-shadow:0 20px 40px rgba(42,26,38,0.08); }
+  .product-media{aspect-ratio:1/1.1; position:relative;}
+  .product-media .art-frame{width:100%; height:100%;}
+  .product-media img{ width:100%; height:100%; object-fit:cover; }
+  .product-body{padding:20px; display:flex; flex-direction:column; gap:8px; flex:1;}
+  .product-tag{font-size:11px; text-transform:uppercase; letter-spacing:0.1em; color:var(--mauve);}
+  .product-name{font-family:'Fraunces', serif; font-size:19px;}
+  .product-desc{font-size:13px; color:rgba(42,26,38,0.6); flex:1;}
+  .product-foot{display:flex; align-items:center; justify-content:space-between; margin-top:8px;}
+  .price{font-family:'IBM Plex Mono', monospace; font-size:15px;}
+  .add-btn{
+    background:none; border:1px solid var(--plum); border-radius:var(--radius);
+    padding:8px 16px; font-size:12px; letter-spacing:0.04em;
+    transition:background 0.2s ease, color 0.2s ease;
+  }
+  .add-btn:hover{ background:var(--plum); color:var(--ivory); }
+
+  /* ---------- ritual (illustrated animation instead of video) ---------- */
+  .ritual{
+    display:grid; grid-template-columns:0.9fr 1.1fr; gap:64px; align-items:center;
+  }
+  .ritual-video{
+    position:relative; aspect-ratio:9/11; border-radius:var(--radius); overflow:hidden;
+    background:linear-gradient(160deg, #f3e2df, var(--ivory) 55%, var(--gold-pale) 140%);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .ritual-video svg{ width:55%; height:55%; }
+  .droplet{ animation:drip 3.2s ease-in-out infinite; transform-origin:center; }
+  .ring{ animation:pulse 3.2s ease-in-out infinite; transform-origin:center; }
+  @keyframes drip{ 0%,100%{ transform:translateY(0); } 50%{ transform:translateY(14px); } }
+  @keyframes pulse{ 0%,100%{ opacity:0.25; transform:scale(0.9);} 50%{ opacity:0.6; transform:scale(1.05);} }
+  @media (prefers-reduced-motion:reduce){ .droplet, .ring{ animation:none; } }
+  .ritual-copy .eyebrow{margin-bottom:16px;}
+  .ritual-copy h2{font-size:clamp(28px,4vw,40px); margin-bottom:20px;}
+  .ritual-steps{margin-top:32px; display:flex; flex-direction:column; gap:0;}
+  .ritual-step{
+    display:flex; gap:20px; padding:20px 0; border-top:1px solid var(--line);
+  }
+  .ritual-step:last-child{border-bottom:1px solid var(--line);}
+  .ritual-step .mono{color:var(--gold); min-width:28px;}
+  .ritual-step h3{font-size:16px; margin-bottom:4px;}
+  .ritual-step p{font-size:14px; color:rgba(42,26,38,0.6);}
+
+  /* ---------- testimonials ---------- */
+  .testimonials{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:28px;
+  }
+  .t-card{
+    background:#fff; border:1px solid var(--line); padding:28px; border-radius:var(--radius);
+  }
+  .t-stars{color:var(--gold); font-size:14px; margin-bottom:16px; letter-spacing:2px;}
+  .t-quote{font-size:15px; margin-bottom:20px;}
+  .t-name{font-size:13px; color:rgba(42,26,38,0.6);}
+
+  /* ---------- faq ---------- */
+  .faq-list{ max-width:760px; }
+  .faq-item{ border-bottom:1px solid var(--line); }
+  .faq-q{
+    width:100%; text-align:left; background:none; border:none; padding:22px 0;
+    display:flex; justify-content:space-between; align-items:center;
+    font-family:'Fraunces', serif; font-size:17px; color:var(--plum);
+  }
+  .faq-q .plus{ color:var(--gold); font-size:20px; transition:transform 0.25s ease; }
+  .faq-item.open .faq-q .plus{ transform:rotate(45deg); }
+  .faq-a{
+    max-height:0; overflow:hidden; transition:max-height 0.3s ease;
+    font-size:14px; color:rgba(42,26,38,0.65); padding-right:40px;
+  }
+  .faq-item.open .faq-a{ padding-bottom:20px; }
+
+  /* ---------- footer ---------- */
+  footer{
+    background:var(--plum); color:var(--ivory); padding:80px 0 32px;
+  }
+  .footer-grid{
+    display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr; gap:40px; margin-bottom:60px;
+  }
+  footer h4{font-size:13px; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:18px; opacity:0.8;}
+  footer .logo{color:var(--ivory);}
+  footer p{font-size:14px; opacity:0.7; max-width:280px; margin-top:16px;}
+  footer ul{list-style:none;}
+  footer li{margin-bottom:10px; font-size:14px; opacity:0.85;}
+  .footer-bottom{
+    border-top:1px solid rgba(250,245,236,0.15); padding-top:24px;
+    display:flex; justify-content:space-between; font-size:12px; opacity:0.6; flex-wrap:wrap; gap:10px;
+  }
+
+  /* ---------- cart drawer ---------- */
+  .overlay{
+    position:fixed; inset:0; background:rgba(42,26,38,0.4); z-index:200;
+    opacity:0; pointer-events:none; transition:opacity 0.3s ease;
+  }
+  .overlay.active{opacity:1; pointer-events:auto;}
+  .drawer{
+    position:fixed; top:0; right:0; height:100%; width:420px; max-width:92vw;
+    background:var(--ivory); z-index:210; transform:translateX(100%);
+    transition:transform 0.35s cubic-bezier(.4,0,.2,1);
+    display:flex; flex-direction:column;
+  }
+  .drawer.active{transform:translateX(0);}
+  .drawer-head{
+    padding:26px 28px; border-bottom:1px solid var(--line);
+    display:flex; justify-content:space-between; align-items:center;
+  }
+  .drawer-close{background:none; border:none; font-size:22px; color:var(--plum);}
+  .drawer-items{flex:1; overflow-y:auto; padding:20px 28px;}
+  .cart-item{
+    display:flex; gap:14px; padding:16px 0; border-bottom:1px solid var(--line);
+  }
+  .cart-item-media{width:64px; height:72px; border-radius:var(--radius); overflow:hidden; flex-shrink:0;}
+  .cart-item-media .art-frame{width:100%; height:100%;}
+  .cart-item-media svg{ width:65%; height:65%; }
+  .cart-item-media img{ width:100%; height:100%; object-fit:cover; }
+  .cart-item-info{flex:1;}
+  .cart-item-name{font-size:14px; margin-bottom:4px;}
+  .cart-item-price{font-size:13px; color:rgba(42,26,38,0.6);}
+  .qty-controls{display:flex; align-items:center; gap:10px; margin-top:8px;}
+  .qty-controls button{
+    width:24px; height:24px; border:1px solid var(--line); background:#fff; font-size:14px;
+  }
+  .remove-btn{font-size:12px; text-decoration:underline; color:var(--mauve); background:none; border:none; margin-top:8px;}
+  .empty-cart{text-align:center; padding:60px 20px; color:rgba(42,26,38,0.5); font-size:14px;}
+  .drawer-foot{padding:24px 28px; border-top:1px solid var(--line);}
+  .drawer-subtotal{display:flex; justify-content:space-between; font-size:15px; margin-bottom:16px;}
+  .checkout-btn{width:100%; padding:16px; background:var(--plum); color:var(--ivory); border:none; font-size:14px; letter-spacing:0.04em; border-radius:var(--radius);}
+  .checkout-btn:disabled{opacity:0.4; cursor:not-allowed;}
+
+  /* ---------- checkout modal ---------- */
+  .modal-overlay{
+    position:fixed; inset:0; background:rgba(42,26,38,0.55); z-index:300;
+    display:flex; align-items:center; justify-content:center; padding:20px;
+    opacity:0; pointer-events:none; transition:opacity 0.3s ease;
+  }
+  .modal-overlay.active{opacity:1; pointer-events:auto;}
+  .modal{
+    background:var(--ivory); width:520px; max-width:100%; max-height:88vh; overflow-y:auto;
+    border-radius:var(--radius); padding:40px;
+  }
+  .modal-step{display:none;}
+  .modal-step.active{display:block;}
+  .modal h3{font-size:24px; margin-bottom:8px;}
+  .modal-sub{font-size:13px; color:rgba(42,26,38,0.6); margin-bottom:28px;}
+  .progress{display:flex; gap:6px; margin-bottom:28px;}
+  .progress div{flex:1; height:2px; background:var(--line);}
+  .progress div.done{background:var(--gold);}
+  .field{margin-bottom:16px;}
+  .field label{font-size:12px; text-transform:uppercase; letter-spacing:0.06em; color:var(--mauve); display:block; margin-bottom:6px;}
+  .field input, .field select{
+    width:100%; padding:12px 14px; border:1px solid var(--line); background:#fff;
+    font-family:inherit; font-size:14px; border-radius:var(--radius);
+  }
+  .field-row{display:grid; grid-template-columns:1fr 1fr; gap:14px;}
+  .modal-actions{display:flex; gap:12px; margin-top:28px;}
+  .btn-ghost{background:none; border:1px solid var(--plum); padding:14px 24px; border-radius:var(--radius); font-size:14px;}
+  .card-brand-row{display:flex; gap:8px; margin-bottom:16px;}
+  .card-chip{font-size:11px; border:1px solid var(--line); padding:4px 10px; border-radius:12px; color:rgba(42,26,38,0.5);}
+  .processing{text-align:center; padding:50px 0;}
+  .spinner{
+    width:44px; height:44px; border:3px solid var(--line); border-top-color:var(--gold);
+    border-radius:50%; margin:0 auto 24px; animation:spin 0.9s linear infinite;
+  }
+  @keyframes spin{ to{ transform:rotate(360deg); } }
+  .success-icon{
+    width:64px; height:64px; border-radius:50%; background:var(--gold);
+    display:flex; align-items:center; justify-content:center; margin:0 auto 20px;
+    color:var(--ivory); font-size:28px;
+  }
+  .order-id{
+    font-family:'IBM Plex Mono', monospace; background:#fff; border:1px solid var(--line);
+    padding:14px; text-align:center; margin:20px 0; letter-spacing:0.05em;
+  }
+
+  /* ---------- toast ---------- */
+  .toast{
+    position:fixed; bottom:28px; left:50%; transform:translateX(-50%) translateY(20px);
+    background:var(--plum); color:var(--ivory); padding:14px 24px; border-radius:var(--radius);
+    font-size:13px; z-index:400; opacity:0; pointer-events:none; transition:all 0.3s ease;
+  }
+  .toast.active{opacity:1; transform:translateX(-50%) translateY(0);}
+
+  @media (max-width:900px){
+    .hero-grid, .ritual{grid-template-columns:1fr;}
+    .hero-visual{order:-1;}
+    .product-grid{grid-template-columns:repeat(2,1fr);}
+    .testimonials{grid-template-columns:1fr;}
+    .footer-grid{grid-template-columns:1fr 1fr;}
+    .nav-links{display:none;}
+    .field-row{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <div class="logo">lu<em>m</em>en</div>
+    <div class="nav-links">
+      <a href="#shop">Shop</a>
+      <a href="#ritual">Ritual</a>
+      <a href="#story">Story</a>
+      <a href="#faq">FAQ</a>
+      <a href="#footer">Contact</a>
+    </div>
+    <div class="nav-actions">
+      <button class="cart-btn" onclick="openCart()">
+        Cart <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Skincare, Reconsidered</span>
+      <h1>Let your skin<br>hold its own <span class="glow-word">light</span>.</h1>
+      <p>Lumen makes clean, dermatologist-tested skincare for everyday radiance — formulated in small batches, shipped fresh, felt from the first week.</p>
+      <div>
+        <a href="#shop" class="btn-primary">Shop the edit</a>
+        <a href="#ritual" class="btn-secondary">See the ritual</a>
+      </div>
+    </div>
+    <div class="hero-visual" id="heroVisual"></div>
+  </div>
+</section>
+
+<div class="strip">
+  <div class="strip-track">
+    <span>Cruelty-free</span><span>Dermatologist tested</span><span>Fragrance optional</span><span>Small-batch formulated</span><span>Recyclable glass</span>
+    <span>Cruelty-free</span><span>Dermatologist tested</span><span>Fragrance optional</span><span>Small-batch formulated</span><span>Recyclable glass</span>
+  </div>
+</div>
+
+<section class="section" id="shop">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>The Edit</h2>
+      <p>Twelve formulas, one job each. Layer what your skin asks for.</p>
+    </div>
+    <div class="product-grid" id="productGrid"></div>
+  </div>
+</section>
+
+<section class="section" id="ritual" style="background:#fff;">
+  <div class="wrap ritual">
+    <div class="ritual-video" id="ritualVisual"></div>
+    <div class="ritual-copy">
+      <span class="eyebrow">The Morning Ritual</span>
+      <h2>Three steps.<br>Ninety seconds.</h2>
+      <p style="color:rgba(42,26,38,0.65); max-width:420px;">No twelve-step routines here. Lumen is built around a short, repeatable ritual that actually gets finished before coffee.</p>
+      <div class="ritual-steps">
+        <div class="ritual-step"><span class="mono">01</span><div><h3>Cleanse</h3><p>Cream Cleanser lifts the day without stripping the barrier.</p></div></div>
+        <div class="ritual-step"><span class="mono">02</span><div><h3>Treat</h3><p>Glow Serum or Barrier Repair, depending on what skin needs that day.</p></div></div>
+        <div class="ritual-step"><span class="mono">03</span><div><h3>Seal</h3><p>Dew Cream locks moisture in and light on the surface.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="reviews">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>From the community</h2>
+    </div>
+    <div class="testimonials">
+      <div class="t-card">
+        <div class="t-stars">★★★★★</div>
+        <p class="t-quote">The Glow Serum is the first product that made my skin look lit from underneath, not just shiny on top.</p>
+        <p class="t-name">Ananya R., verified buyer</p>
+      </div>
+      <div class="t-card">
+        <div class="t-stars">★★★★★</div>
+        <p class="t-quote">Cream Cleanser doesn't leave that tight, squeaky feeling. My skin actually feels calm after.</p>
+        <p class="t-name">Priya M., verified buyer</p>
+      </div>
+      <div class="t-card">
+        <div class="t-stars">★★★★★</div>
+        <p class="t-quote">Ordered on a Tuesday, arrived Thursday, packaging alone felt worth it.</p>
+        <p class="t-name">Sana K., verified buyer</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="story" style="background:#fff;">
+  <div class="wrap">
+    <div class="ritual" style="grid-template-columns: 0.9fr 1.1fr;">
+      <div class="ritual-video" style="aspect-ratio:4/5;">
+        <img src="https://images.unsplash.com/photo-1715702130909-a5b2942a411b?fm=jpg&q=80&w=800&fit=crop" alt="Lumen skincare story" style="width:100%; height:100%; object-fit:cover;">
+      </div>
+      <div class="ritual-copy">
+        <span class="eyebrow">Our Story</span>
+        <h2>Started in a kitchen,<br>not a boardroom.</h2>
+        <p style="color:rgba(42,26,38,0.65); max-width:460px; margin-top:16px;">Lumen began as a handful of formulas mixed in small batches for friends who were tired of twelve-step routines that didn't fit real mornings. Every product is still tested in-house before it reaches a shelf, and every batch is dated so you always know it's fresh.</p>
+        <p style="color:rgba(42,26,38,0.65); max-width:460px; margin-top:16px;">No filler ingredients, no unnecessary fragrance, no routines you'll abandon by week two.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="faq">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Questions, answered</h2>
+    </div>
+    <div class="faq-list" id="faqList"></div>
+  </div>
+</section>
+
+<section class="section" id="newsletter" style="background:#fff; padding:70px 0;">
+  <div class="wrap" style="text-align:center; max-width:560px;">
+    <h2 style="margin-bottom:12px;">Get 10% off your first order</h2>
+    <p style="color:rgba(42,26,38,0.65); margin-bottom:28px;">Join the list for restock alerts, ritual tips, and early access to new formulas.</p>
+    <form id="newsletterForm" style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+      <input type="email" required placeholder="you@email.com" style="padding:14px 18px; border:1px solid var(--line); min-width:260px; border-radius:2px; font-family:inherit; font-size:14px;">
+      <button type="submit" class="btn-primary">Subscribe</button>
+    </form>
+  </div>
+</section>
+
+<footer id="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="logo">lu<em>m</em>en</div>
+        <p>Small-batch skincare formulated for everyday radiance. Made and shipped from India.</p>
+      </div>
+      <div>
+        <h4>Shop</h4>
+        <ul><li>All products</li><li>Best sellers</li><li>Gift sets</li></ul>
+      </div>
+      <div>
+        <h4>Support</h4>
+        <ul><li>Track order</li><li>Returns</li><li>FAQs</li></ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul><li>Our story</li><li>Ingredients</li><li>Contact</li></ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Lumen Skincare. All rights reserved.</span>
+      <span>Made with care, shipped with light.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- cart drawer -->
+<div class="overlay" id="overlay" onclick="closeAll()"></div>
+<div class="drawer" id="drawer">
+  <div class="drawer-head">
+    <h3 style="font-size:18px;">Your cart</h3>
+    <button class="drawer-close" onclick="closeCart()">&times;</button>
+  </div>
+  <div class="drawer-items" id="drawerItems"></div>
+  <div class="drawer-foot">
+    <div class="drawer-subtotal"><span>Subtotal</span><span class="mono" id="subtotal">₹0</span></div>
+    <button class="checkout-btn" id="checkoutBtn" onclick="openCheckout()" disabled>Checkout</button>
+  </div>
+</div>
+
+<!-- checkout modal -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+
+    <div class="modal-step active" id="step1">
+      <div class="progress"><div class="done"></div><div></div><div></div></div>
+      <h3>Shipping details</h3>
+      <p class="modal-sub">Where should this order go?</p>
+      <div class="field"><label>Full name</label><input type="text" id="shipName" required></div>
+      <div class="field"><label>Email</label><input type="email" id="shipEmail" required></div>
+      <div class="field-row">
+        <div class="field"><label>Phone</label><input type="tel" id="shipPhone" required></div>
+        <div class="field"><label>Pincode</label><input type="text" id="shipPin" required></div>
+      </div>
+      <div class="field"><label>Address</label><input type="text" id="shipAddress" required></div>
+      <div class="field-row">
+        <div class="field"><label>City</label><input type="text" id="shipCity" required></div>
+        <div class="field"><label>State</label><input type="text" id="shipState" required></div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn-ghost" onclick="closeCheckout()">Cancel</button>
+        <button class="btn-primary" style="flex:1;" onclick="goToPayment()">Continue to payment</button>
+      </div>
+    </div>
+
+    <div class="modal-step" id="step2">
+      <div class="progress"><div class="done"></div><div class="done"></div><div></div></div>
+      <h3>Payment</h3>
+      <p class="modal-sub">Test gateway — no real charge is made.</p>
+      <div class="card-brand-row">
+        <span class="card-chip">Visa</span><span class="card-chip">Mastercard</span><span class="card-chip">RuPay</span><span class="card-chip">UPI</span>
+      </div>
+      <div class="field"><label>Card number</label><input type="text" id="cardNumber" placeholder="4242 4242 4242 4242" maxlength="19"></div>
+      <div class="field-row">
+        <div class="field"><label>Expiry</label><input type="text" id="cardExpiry" placeholder="MM / YY" maxlength="7"></div>
+        <div class="field"><label>CVV</label><input type="text" id="cardCvv" placeholder="123" maxlength="3"></div>
+      </div>
+      <div class="field"><label>Name on card</label><input type="text" id="cardName"></div>
+      <div class="modal-actions">
+        <button class="btn-ghost" onclick="backToShipping()">Back</button>
+        <button class="btn-primary" style="flex:1;" onclick="processPayment()">Pay <span id="payAmount" class="mono"></span></button>
+      </div>
+    </div>
+
+    <div class="modal-step" id="step3">
+      <div class="processing">
+        <div class="spinner"></div>
+        <p>Processing your payment…</p>
+      </div>
+    </div>
+
+    <div class="modal-step" id="step4">
+      <div style="text-align:center;">
+        <div class="success-icon">✓</div>
+        <h3>Order confirmed</h3>
+        <p class="modal-sub">A confirmation has been sent to <span id="confirmEmail"></span></p>
+        <div class="order-id mono" id="orderId"></div>
+        <button class="btn-primary" style="width:100%;" onclick="closeCheckout()">Continue shopping</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  /* ---- real, free-license (Unsplash) product photos ---- */
+  const PHOTO = {
+    dropper: 'https://images.unsplash.com/photo-1765726951362-df46f5a74cdf?fm=jpg&q=80&w=800&fit=crop',
+    pump:    'https://images.unsplash.com/photo-1695634327065-e1b653a48566?fm=jpg&q=80&w=800&fit=crop',
+    jar:     'https://images.unsplash.com/photo-1715702130909-a5b2942a411b?fm=jpg&q=80&w=800&fit=crop',
+    tube:    'https://images.unsplash.com/photo-1715702130909-a5b2942a411b?fm=jpg&q=80&w=800&fit=crop',
+    spray:   'https://images.unsplash.com/photo-1627885793933-584e53987c14?fm=jpg&q=80&w=800&fit=crop',
+    squeeze: 'https://images.unsplash.com/photo-1623676714504-edd78728155e?fm=jpg&q=80&w=800&fit=crop',
+    hero:    'https://images.unsplash.com/photo-1765726951362-df46f5a74cdf?fm=jpg&q=80&w=1200&fit=crop'
+  };
+
+  function bottleSVG(type, uid){
+    const g1 = 'g1_'+uid, g2 = 'g2_'+uid;
+    const glass = `
+      <defs>
+        <linearGradient id="${g1}" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#ffffff"/>
+          <stop offset="100%" stop-color="#F1DFB2"/>
+        </linearGradient>
+        <linearGradient id="${g2}" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#D9A441"/>
+          <stop offset="100%" stop-color="#9C5A66"/>
+        </linearGradient>
+      </defs>`;
+    if(type === 'dropper'){
+      return `<svg viewBox="0 0 100 140" xmlns="http://www.w3.org/2000/svg">${glass}
+        <rect x="30" y="10" width="40" height="18" rx="4" fill="url(#${g2})"/>
+        <rect x="42" y="0" width="16" height="12" rx="2" fill="#2A1A26"/>
+        <rect x="24" y="28" width="52" height="98" rx="10" fill="url(#${g1})" stroke="#2A1A26" stroke-width="1.5"/>
+        <rect x="34" y="50" width="32" height="14" rx="2" fill="#2A1A26" opacity="0.85"/>
+      </svg>`;
+    }
+    if(type === 'pump'){
+      return `<svg viewBox="0 0 100 140" xmlns="http://www.w3.org/2000/svg">${glass}
+        <rect x="34" y="0" width="10" height="22" rx="2" fill="#2A1A26"/>
+        <rect x="26" y="20" width="26" height="10" rx="3" fill="url(#${g2})"/>
+        <rect x="18" y="30" width="64" height="96" rx="12" fill="url(#${g1})" stroke="#2A1A26" stroke-width="1.5"/>
+        <rect x="30" y="56" width="40" height="16" rx="2" fill="#2A1A26" opacity="0.85"/>
+      </svg>`;
+    }
+    if(type === 'jar'){
+      return `<svg viewBox="0 0 100 140" xmlns="http://www.w3.org/2000/svg">${glass}
+        <rect x="20" y="14" width="60" height="20" rx="4" fill="url(#${g2})"/>
+        <rect x="16" y="34" width="68" height="90" rx="14" fill="url(#${g1})" stroke="#2A1A26" stroke-width="1.5"/>
+        <circle cx="50" cy="80" r="18" fill="#2A1A26" opacity="0.85"/>
+      </svg>`;
+    }
+    if(type === 'tube'){
+      return `<svg viewBox="0 0 100 140" xmlns="http://www.w3.org/2000/svg">${glass}
+        <path d="M40 10 L60 10 L64 26 L36 26 Z" fill="#2A1A26"/>
+        <path d="M30 26 L70 26 L78 100 Q78 126 50 126 Q22 126 22 100 Z" fill="url(#${g1})" stroke="#2A1A26" stroke-width="1.5"/>
+        <rect x="34" y="60" width="32" height="14" rx="2" fill="#2A1A26" opacity="0.85"/>
+      </svg>`;
+    }
+    if(type === 'spray'){
+      return `<svg viewBox="0 0 100 140" xmlns="http://www.w3.org/2000/svg">${glass}
+        <rect x="44" y="0" width="8" height="16" fill="#2A1A26"/>
+        <rect x="30" y="14" width="36" height="12" rx="3" fill="url(#${g2})"/>
+        <path d="M30 26 L20 40" stroke="#2A1A26" stroke-width="3" stroke-linecap="round"/>
+        <rect x="22" y="38" width="56" height="88" rx="12" fill="url(#${g1})" stroke="#2A1A26" stroke-width="1.5"/>
+        <rect x="32" y="62" width="36" height="14" rx="2" fill="#2A1A26" opacity="0.85"/>
+      </svg>`;
+    }
+    /* squeeze */
+    return `<svg viewBox="0 0 100 140" xmlns="http://www.w3.org/2000/svg">${glass}
+      <rect x="36" y="4" width="28" height="14" rx="3" fill="url(#${g2})"/>
+      <path d="M28 18 L72 18 L64 126 L36 126 Z" fill="url(#${g1})" stroke="#2A1A26" stroke-width="1.5"/>
+      <rect x="34" y="52" width="32" height="14" rx="2" fill="#2A1A26" opacity="0.85"/>
+    </svg>`;
+  }
+
+  function heroSVG(){
+    return `<svg viewBox="0 0 100 140" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="hg1" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#ffffff"/>
+          <stop offset="100%" stop-color="#F1DFB2"/>
+        </linearGradient>
+      </defs>
+      <ellipse cx="50" cy="128" rx="34" ry="8" fill="#2A1A26" opacity="0.08"/>
+      <rect x="18" y="30" width="64" height="94" rx="14" fill="url(#hg1)" stroke="#2A1A26" stroke-width="1.5"/>
+      <rect x="26" y="14" width="48" height="20" rx="4" fill="#D9A441"/>
+      <rect x="30" y="58" width="40" height="16" rx="2" fill="#2A1A26" opacity="0.85"/>
+      <circle cx="50" cy="8" r="6" fill="#D9A441" opacity="0.7"/>
+    </svg>`;
+  }
+
+  function ritualSVG(){
+    return `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+      <circle class="ring" cx="50" cy="50" r="34" fill="none" stroke="#D9A441" stroke-width="1.5"/>
+      <circle class="ring" cx="50" cy="50" r="44" fill="none" stroke="#9C5A66" stroke-width="1"/>
+      <path class="droplet" d="M50 30 C58 42 64 50 64 58 A14 14 0 1 1 36 58 C36 50 42 42 50 30 Z" fill="#D9A441"/>
+    </svg>`;
+  }
+
+  const PRODUCTS = [
+    {id:'p1', name:'Glow Serum', tag:'Vitamin C · 30ml', price:1499, desc:'Brightens and evens tone with a stable 10% vitamin C complex.', type:'dropper'},
+    {id:'p2', name:'Cream Cleanser', tag:'Daily · 150ml', price:899, desc:'A pH-balanced cream cleanse that never leaves skin tight.', type:'pump'},
+    {id:'p3', name:'Dew Cream', tag:'Moisturiser · 50ml', price:1299, desc:'Lightweight barrier cream with a soft, dewy finish.', type:'jar'},
+    {id:'p4', name:'Barrier Repair', tag:'Ceramide · 40ml', price:1699, desc:'Restores compromised skin barriers overnight.', type:'tube'},
+    {id:'p5', name:'Rice Water Toner', tag:'Toner · 200ml', price:999, desc:'Soothes and preps skin post-cleanse.', type:'spray'},
+    {id:'p6', name:'SPF Veil 50', tag:'Sunscreen · 45g', price:849, desc:'No white cast, no shine, all-day protection.', type:'squeeze'},
+    {id:'p7', name:'Overnight Recovery Oil', tag:'Facial Oil · 30ml', price:1899, desc:'A squalane-rich oil that repairs while you sleep.', type:'dropper'},
+    {id:'p8', name:'Eye Renewal Cream', tag:'Eye Care · 20ml', price:1399, desc:'De-puffs and smooths fine lines around the eyes.', type:'jar'},
+    {id:'p9', name:'Clay Detox Mask', tag:'Weekly · 100ml', price:1099, desc:'Draws out impurities without over-drying skin.', type:'tube'},
+    {id:'p10', name:'Micellar Water', tag:'Cleanser · 250ml', price:749, desc:'One-swipe makeup and grime removal, no rinse needed.', type:'pump'},
+    {id:'p11', name:'Hyaluronic Mist', tag:'Hydration · 100ml', price:849, desc:'A weightless mist for an instant mid-day moisture boost.', type:'spray'},
+    {id:'p12', name:'Lip Repair Balm', tag:'Lip Care · 15g', price:499, desc:'Ceramide balm that heals and softens chapped lips.', type:'squeeze'},
+  ];
+
+  let cart = [];
+
+  function renderProducts(){
+    document.getElementById('heroVisual').innerHTML = `<img src="${PHOTO.hero}" alt="Lumen skincare" loading="eager">`;
+    document.getElementById('ritualVisual').innerHTML = ritualSVG();
+
+    const grid = document.getElementById('productGrid');
+    grid.innerHTML = PRODUCTS.map(p => `
+      <div class="product-card">
+        <div class="product-media">
+          <img src="${PHOTO[p.type]}" alt="${p.name}" loading="lazy">
+        </div>
+        <div class="product-body">
+          <span class="product-tag">${p.tag}</span>
+          <h3 class="product-name">${p.name}</h3>
+          <p class="product-desc">${p.desc}</p>
+          <div class="product-foot">
+            <span class="price mono">₹${p.price}</span>
+            <button class="add-btn" onclick="addToCart('${p.id}')">Add</button>
+          </div>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function addToCart(id){
+    const existing = cart.find(i => i.id === id);
+    if(existing){ existing.qty += 1; } else { cart.push({id, qty:1}); }
+    renderCart();
+    showToast('Added to cart');
+    openCart();
+  }
+
+  function changeQty(id, delta){
+    const item = cart.find(i => i.id === id);
+    if(!item) return;
+    item.qty += delta;
+    if(item.qty <= 0){ cart = cart.filter(i => i.id !== id); }
+    renderCart();
+  }
+
+  function removeItem(id){
+    cart = cart.filter(i => i.id !== id);
+    renderCart();
+  }
+
+  function renderCart(){
+    const wrap = document.getElementById('drawerItems');
+    const count = cart.reduce((s,i) => s + i.qty, 0);
+    document.getElementById('cartCount').textContent = count;
+
+    if(cart.length === 0){
+      wrap.innerHTML = '<div class="empty-cart">Your cart is empty. Add something from the edit.</div>';
+      document.getElementById('checkoutBtn').disabled = true;
+      document.getElementById('subtotal').textContent = '₹0';
+      return;
+    }
+    document.getElementById('checkoutBtn').disabled = false;
+
+    let subtotal = 0;
+    wrap.innerHTML = cart.map(item => {
+      const p = PRODUCTS.find(pr => pr.id === item.id);
+      subtotal += p.price * item.qty;
+      return `
+        <div class="cart-item">
+          <div class="cart-item-media">
+            <img src="${PHOTO[p.type]}" alt="${p.name}">
+          </div>
+          <div class="cart-item-info">
+            <div class="cart-item-name">${p.name}</div>
+            <div class="cart-item-price mono">₹${p.price}</div>
+            <div class="qty-controls">
+              <button onclick="changeQty('${p.id}', -1)">−</button>
+              <span>${item.qty}</span>
+              <button onclick="changeQty('${p.id}', 1)">+</button>
+            </div>
+            <button class="remove-btn" onclick="removeItem('${p.id}')">Remove</button>
+          </div>
+        </div>
+      `;
+    }).join('');
+    document.getElementById('subtotal').textContent = '₹' + subtotal;
+  }
+
+  function cartTotal(){
+    return cart.reduce((s,i) => {
+      const p = PRODUCTS.find(pr => pr.id === i.id);
+      return s + p.price * i.qty;
+    }, 0);
+  }
+
+  function openCart(){
+    document.getElementById('drawer').classList.add('active');
+    document.getElementById('overlay').classList.add('active');
+  }
+  function closeCart(){
+    document.getElementById('drawer').classList.remove('active');
+    document.getElementById('overlay').classList.remove('active');
+  }
+  function closeAll(){
+    closeCart();
+  }
+
+  function showToast(msg){
+    const toast = document.getElementById('toast');
+    toast.textContent = msg;
+    toast.classList.add('active');
+    setTimeout(() => toast.classList.remove('active'), 2200);
+  }
+
+  /* ---- checkout flow ---- */
+  function openCheckout(){
+    if(cart.length === 0) return;
+    closeCart();
+    document.getElementById('modalOverlay').classList.add('active');
+    showStep(1);
+  }
+  function closeCheckout(){
+    document.getElementById('modalOverlay').classList.remove('active');
+  }
+  function showStep(n){
+    [1,2,3,4].forEach(i => {
+      document.getElementById('step'+i).classList.toggle('active', i === n);
+    });
+  }
+  function goToPayment(){
+    const required = ['shipName','shipEmail','shipPhone','shipPin','shipAddress','shipCity','shipState'];
+    for(const id of required){
+      if(!document.getElementById(id).value.trim()){
+        document.getElementById(id).focus();
+        showToast('Please fill in ' + id.replace('ship','').toLowerCase());
+        return;
+      }
+    }
+    document.getElementById('payAmount').textContent = '₹' + cartTotal();
+    showStep(2);
+  }
+  function backToShipping(){ showStep(1); }
+
+  function processPayment(){
+    const num = document.getElementById('cardNumber').value.trim();
+    const exp = document.getElementById('cardExpiry').value.trim();
+    const cvv = document.getElementById('cardCvv').value.trim();
+    if(!num || !exp || !cvv){
+      showToast('Enter card details to continue');
+      return;
+    }
+    showStep(3);
+    setTimeout(() => {
+      const orderId = 'LUM-' + Math.floor(100000 + Math.random()*900000);
+      document.getElementById('orderId').textContent = orderId;
+      document.getElementById('confirmEmail').textContent = document.getElementById('shipEmail').value.trim();
+      showStep(4);
+      cart = [];
+      renderCart();
+    }, 1800);
+  }
+
+  document.getElementById('cardNumber')?.addEventListener('input', function(e){
+    let v = e.target.value.replace(/\D/g,'').slice(0,16);
+    e.target.value = v.replace(/(.{4})/g,'$1 ').trim();
+  });
+  document.getElementById('cardExpiry')?.addEventListener('input', function(e){
+    let v = e.target.value.replace(/\D/g,'').slice(0,4);
+    if(v.length >= 3) v = v.slice(0,2) + ' / ' + v.slice(2);
+    e.target.value = v;
+  });
+
+  const FAQS = [
+    {q:'How long does shipping take?', a:'Orders ship within 24 hours and typically arrive in 2-4 business days across India.'},
+    {q:'Is Lumen suitable for sensitive skin?', a:'Yes — every formula is fragrance-optional and dermatologist tested. We recommend a patch test for very reactive skin.'},
+    {q:'Can I return a product I do not like?', a:'Yes, unopened products can be returned within 14 days. Opened products are covered under our satisfaction guarantee — contact support.'},
+    {q:'Are your products cruelty-free?', a:'Always. Nothing from Lumen is tested on animals, at any stage.'},
+    {q:'How do I know which products to layer?', a:'Start with the three-step morning ritual (Cleanse, Treat, Seal) and add targeted products like the Eye Renewal Cream or Clay Detox Mask as needed.'}
+  ];
+
+  function renderFAQ(){
+    const wrap = document.getElementById('faqList');
+    if(!wrap) return;
+    wrap.innerHTML = FAQS.map((f, i) => `
+      <div class="faq-item" id="faq-${i}">
+        <button class="faq-q" onclick="toggleFAQ(${i})">
+          <span>${f.q}</span><span class="plus">+</span>
+        </button>
+        <div class="faq-a">${f.a}</div>
+      </div>
+    `).join('');
+  }
+
+  function toggleFAQ(i){
+    const item = document.getElementById('faq-'+i);
+    const answer = item.querySelector('.faq-a');
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(el => {
+      el.classList.remove('open');
+      el.querySelector('.faq-a').style.maxHeight = null;
+    });
+    if(!isOpen){
+      item.classList.add('open');
+      answer.style.maxHeight = answer.scrollHeight + 'px';
+    }
+  }
+
+  document.getElementById('newsletterForm')?.addEventListener('submit', function(e){
+    e.preventDefault();
+    showToast('Subscribed! Check your inbox for 10% off.');
+    e.target.reset();
+  });
+
+  renderProducts();
+  renderCart();
+  renderFAQ();
+</script>
+
+</body>
+</html>
